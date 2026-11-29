@@ -1,4 +1,3 @@
-/* Curriculum part 1: how the web works, first page, tags, text & links */
 var CURRICULUM = window.CURRICULUM || [];
 CURRICULUM.push(
 {

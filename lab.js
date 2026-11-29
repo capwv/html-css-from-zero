@@ -1,4 +1,3 @@
-/* معمل HTML و CSS — UI: live editor + preview + challenge tracking */
 (function (global) {
 'use strict';
 var C = global.WEB_LAB_CORE;
@@ -6,7 +5,7 @@ var CHALLENGES = C.CHALLENGES;
 
 global.WEB_LAB_META = { challenges: CHALLENGES.length };
 
-if (typeof document === 'undefined') return; /* node test context */
+if (typeof document === 'undefined') return;
 
 var LS_KEY = 'htmlcss-lab-v1';
 
@@ -22,7 +21,6 @@ var resetBtn = document.getElementById('reset-lab');
 var tabHtml = document.getElementById('tab-html');
 var tabCss = document.getElementById('tab-css');
 
-/* ---------- state ---------- */
 function loadState() {
   try {
     var raw = localStorage.getItem(LS_KEY);
@@ -44,12 +42,10 @@ function save() {
 htmlIn.value = state.html;
 cssIn.value = state.css;
 
-/* ---------- preview ---------- */
 function renderPreview() {
   preview.srcdoc = htmlIn.value + '\n<style>\n' + cssIn.value + '\n</style>\n';
 }
 
-/* ---------- challenges panel ---------- */
 var headLine = document.createElement('p');
 var itemEls = {};
 
@@ -90,7 +86,6 @@ function runChecks() {
     : 'خلصت ' + doneCount + ' من ' + CHALLENGES.length + ' تحدي';
 }
 
-/* ---------- events ---------- */
 var deb = null;
 function onEdit() {
   state.html = htmlIn.value;
@@ -128,7 +123,6 @@ resetBtn.addEventListener('click', function () {
 
 global.WEB_LAB_FOCUS = function () { htmlIn.focus(); };
 
-/* ---------- boot ---------- */
 buildPanel();
 renderPreview();
 runChecks();

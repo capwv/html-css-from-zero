@@ -1,10 +1,6 @@
-/* معمل HTML و CSS — core: mini parsers + guided challenges (no DOM, testable in node) */
 (function (global) {
 'use strict';
 
-/* ================= HTML mini parser ================= */
-/* parseHTML(src) -> { root, errors[] }
-   root: { name:'#root', attrs:{}, children:[ {name,attrs,children} | {text} ] } */
 var VOID_TAGS = { area:1, base:1, br:1, col:1, embed:1, hr:1, img:1, input:1, link:1, meta:1, source:1, track:1, wbr:1 };
 
 function parseHTML(src) {
@@ -20,7 +16,7 @@ function parseHTML(src) {
     } else if (tok.charAt(0) !== '<') {
       stack[stack.length - 1].children.push({ text: tok });
     } else if (tok.slice(0, 4) === '<!--' || tok.slice(0, 2) === '<!') {
-      /* comment or doctype: skip */
+
     } else if (tok.charAt(1) === '/') {
       var closeName = tok.slice(2, -1).trim().toLowerCase().split(/\s/)[0];
       var found = -1;
@@ -28,7 +24,7 @@ function parseHTML(src) {
         if (stack[i].name === closeName) { found = i; break; }
       }
       if (found === -1) errors.push('closing tag without opener: ' + closeName);
-      else stack.length = found; /* pops the matched element and anything above it */
+      else stack.length = found;
     } else {
       var selfClose = /\/\s*>$/.test(tok);
       var inner = tok.slice(1, tok.length - (selfClose ? 2 : 1));
@@ -76,8 +72,6 @@ function directKids(el, name) {
   return el.children.filter(function (c) { return c.name === name; });
 }
 
-/* ================= CSS mini parser ================= */
-/* parseCSS(src) -> { rules: [{selector, props:{name:value}, media:null|string}], errors[] } */
 function parseCSS(src) {
   var errors = [];
   var clean = String(src).replace(/\/\*[\s\S]*?\*\//g, '');
@@ -104,7 +98,7 @@ function parseCSS(src) {
       if (/^@media/i.test(sel)) {
         parseBlock(inner, sel.replace(/^@media\s*/i, '').trim());
       } else if (sel.charAt(0) === '@') {
-        /* other at-rules skipped */
+
       } else if (sel) {
         var props = {};
         inner.split(';').forEach(function (decl) {
@@ -127,7 +121,6 @@ function parseCSS(src) {
   return { rules: rules, errors: errors };
 }
 
-/* ================= guided challenges ================= */
 function elClasses(el) {
   return (el.attrs['class'] || '').split(/\s+/).filter(Boolean);
 }

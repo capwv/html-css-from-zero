@@ -1,4 +1,3 @@
-/* Curriculum part 2: semantic HTML, selectors, colors & fonts, box model, flexbox, responsive, capstone */
 var CURRICULUM = window.CURRICULUM || [];
 CURRICULUM.push(
 {

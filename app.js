@@ -1,10 +1,8 @@
-/* HTML و CSS من الصفر — engine: nav, progress, quiz, exercises */
 (function () {
   'use strict';
 
   var STORAGE_KEY = 'htmlcss-zero-progress-v1';
 
-  /* Quiz option shuffle: deterministic per question so answer positions are not predictable. Migrates saved picks once. */
   (function () {
     var POS = /(اختيار|خيار)\S*\s+(الأول|التاني|التالت)|الأولى|التانية|التالتة|الثانية|الثالثة/;
     function hs(s) { var x = 2166136261; for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return x >>> 0; }
@@ -52,7 +50,7 @@
           return p;
         }
       }
-    } catch (e) { /* corrupted storage -> start fresh */ }
+    } catch (e) {  }
     return { answers: {}, done: {} };
   }
 
@@ -62,13 +60,11 @@
 
   var progress = loadProgress();
 
-  /* ---------- helpers ---------- */
   function esc(s) {
     return String(s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
-  /* small HTML/CSS highlighter: comments, strings, hex colors, tags, attributes, properties, numbers+units */
   function highlight(code) {
     var escaped = esc(code);
     var RE = /(&lt;!--[\s\S]*?--&gt;|\/\*[\s\S]*?\*\/)|("[^"\n]*"|'[^'\n]*')|(#[0-9a-fA-F]{3,8}\b)|(&lt;\/?[a-zA-Z][\w-]*)|([\w-]+(?==))|([a-zA-Z-]+(?=\s*:))|(\b\d+(?:\.\d+)?(?:px|rem|em|%|vh|vw|fr|ms|s)?\b)/g;
@@ -86,13 +82,12 @@
   }
 
   function renderInline(text) {
-    /* `code` spans inside normal text */
+
     return esc(text).replace(/`([^`]+)`/g, function (_, c) {
       return '<span class="kw">' + c + '</span>';
     });
   }
 
-  /* ---------- progress ---------- */
   function totalLessons() { return CURRICULUM.length; }
   function doneCount() {
     var n = 0;
@@ -110,7 +105,6 @@
     });
   }
 
-  /* ---------- nav ---------- */
   function buildNav() {
     var nav = document.getElementById('nav');
     nav.innerHTML = '';
@@ -129,7 +123,6 @@
     });
   }
 
-  /* ---------- lesson rendering ---------- */
   function renderBlocks(blocks) {
     var html = '';
     blocks.forEach(function (b) {
@@ -201,7 +194,6 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  /* ---------- quiz ---------- */
   function buildQuiz(lesson) {
     var qsHost = document.getElementById('quiz-qs');
     lesson.quiz.forEach(function (q, qi) {
@@ -274,7 +266,6 @@
     }
   }
 
-  /* ---------- exercises ---------- */
   function buildExercises(lesson) {
     var host = document.getElementById('exs');
     lesson.exercises.forEach(function (ex, i) {
@@ -297,7 +288,6 @@
     });
   }
 
-  /* ---------- reset + menu ---------- */
   document.getElementById('reset-btn').addEventListener('click', function () {
     if (confirm('متأكد إنك عايز تمسح كل تقدمك وتبدأ من الأول؟')) {
       progress = { answers: {}, done: {} };
@@ -316,7 +306,6 @@
   document.getElementById('home-link').onclick=()=>{document.getElementById('lab').hidden=true;document.getElementById('lesson').style.display='none';document.getElementById('hero').style.display='block';};
   document.getElementById('start-btn').onclick=()=>{document.querySelector('.nav-item').click();};
 
-  /* ---------- hero stats (computed, never hardcoded) ---------- */
   (function fillStats(){
     var q = 0;
     CURRICULUM.forEach(function (l) { q += l.quiz.length; });
@@ -326,7 +315,6 @@
     document.getElementById('stat-challenges').textContent = meta.challenges;
   })();
 
-  /* ---------- boot ---------- */
   buildNav();
   refreshProgressUI();
 })();
